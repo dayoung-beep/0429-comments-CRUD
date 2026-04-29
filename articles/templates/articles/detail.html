@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>상세 게시글</h2>
+    <hr>
+    <p>제목: {{ article.title }}</p>
+    <p>내용: {{ article.content }}</p>
+    <hr>
+    <h5>댓글</h5>
+    <form action="{% url "articles:comment_create" article.pk %}" method="POST">
+        {% csrf_token %}
+        {{ comment_form }}
+        <button>작성</button>
+    </form>
+
+    <hr>
+
+    {% for comment in comments %}
+        {{ comment.content }} <a href="{% url "articles:comment_update" article.pk comment.pk %}">수정</a>
+        <form action="{% url "articles:comment_delete" article.pk comment.pk %}" method="POST">
+            {% csrf_token %}
+            <button>삭제</button>
+        </form>
+        <br>
+    {% endfor %}
+</body>
+</html>

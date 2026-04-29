@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>전체 게시판</h2>
+    <hr>
+    {% comment %} 글 생성 {% endcomment %}
+    <a href="{% url "articles:create" %}">글 생성</a>
+    <hr>
+    {% for article in articles %}
+        <p>제목 : <a href="{% url "articles:detail" article.pk %}"> {{ article.title }}</a></p>
+        
+    {% endfor %}
+    {% comment %} 글 목록 {% endcomment %}
+</body>
+</html>
